@@ -17,7 +17,7 @@ const CARTA_CONFIG = {
     "Esta carta es para la princesa más hermosa, tan especial y bonita como una flor. Quiero darte estas palabras con mucho amor y cariño.",
     "Como me dijiste que te encantan las cartas, quise escribirte este mensaje pensado especialmente para ti, porque mereces detalles hechos con el corazón y palabras que siempre te recuerden lo valiosa que eres.",
     "Me encanta tu forma de ser, tu sonrisa y la luz tan bonita que llevas contigo. Tienes algo mágico que hace que cualquier día se sienta más lindo solo con pensar en ti.",
-    "Por eso hoy quise dejarte esta pequeña carta junto con un ramo de flores elegido para ti, esperando sacarte una sonrisa tan hermosa como tú."
+    "Por eso hoy quise dejarte esta pequeña carta y hacerte una pregunta especial: quiero regalarte un ramo de flores en persona, con la ilusión de poder entregártelo yo mismo y ver esa sonrisa tan hermosa que tienes."
   ],
 
   // Despedida y firma
@@ -25,20 +25,20 @@ const CARTA_CONFIG = {
   remitente: "Siempre para ti",
 
   // Pregunta al final de la carta
-  preguntaFlores: "¿Aceptas tomar estas flores?",
+  preguntaFlores: "¿Aceptas recibir unas flores mías en persona?",
 
   // Mensajes divertidos si intenta pulsar "No"
   mensajesNo: [
-    "¿Segura? Las elegí pensando en ti...",
-    "Mira que están recién cortadas para ti",
-    "¡Vamos, di que sí! No muerden",
-    "El botón de «Sí» te está esperando con cariño"
+    "¿Segura? Quiero llevártelas yo mismo en persona...",
+    "Prometo elegir el ramo más bonito para ti",
+    "¡Vamos, di que sí! Quiero ver tu sonrisa cuando te las dé",
+    "El botón de «Sí» te está esperando con mucho cariño"
   ],
 
   // Mensaje final al elegir "Sí"
-  tituloCelebracion: "¡Son todas tuyas!",
+  tituloCelebracion: "¡Muy pronto serán tuyas!",
   textoCelebracion:
-    "Gracias por aceptarlas. Espero que estas flores te recuerden hoy y siempre lo especial que eres y lo bonito que es coincidir contigo."
+    "Me hiciste muy feliz. Prepárate, porque muy pronto te entregaré tus flores en persona con todo mi amor y cariño."
 };
 
 /* ==========================================================================
