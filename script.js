@@ -4,24 +4,25 @@
    ========================================================================== */
 const CARTA_CONFIG = {
   // Nombre en la portada del sobre (ej: "Para Sofía" o "Para ti")
-  portadaDestinataria: "Para ti",
+  portadaDestinataria: "Para ti, princesa",
 
   // Fecha o pequeño encabezado dentro de la carta
-  fecha: "Un detalle pensado para ti",
+  fecha: "Con mucho amor y cariño",
 
   // Saludo inicial
-  saludo: "Querida tú,",
+  saludo: "Para la princesa más hermosa,",
 
   // Párrafos del mensaje escrito (puedes agregar o quitar los que quieras)
   parrafos: [
-    "Quise escribirte estas líneas porque hay personas que, sin darse cuenta, hacen que los días se sientan más bonitos solo con existir.",
-    "Me encanta tu forma de ser, la luz que llevas contigo y lo especial que se vuelve cualquier momento cuando estás cerca. A veces las palabras se quedan cortas, pero hoy no quería dejar pasar la oportunidad de recordarte lo valiosa que eres.",
-    "Por eso quise dejarte esta pequeña carta y un ramo de flores pensado especialmente para ti, esperando sacarte al menos una sonrisa."
+    "Esta carta es para la princesa más hermosa, tan especial y bonita como una flor. Quiero darte estas palabras con mucho amor y cariño.",
+    "Como me dijiste que te encantan las cartas, quise escribirte este mensaje pensado especialmente para ti, porque mereces detalles hechos con el corazón y palabras que siempre te recuerden lo valiosa que eres.",
+    "Me encanta tu forma de ser, tu sonrisa y la luz tan bonita que llevas contigo. Tienes algo mágico que hace que cualquier día se sienta más lindo solo con pensar en ti.",
+    "Por eso hoy quise dejarte esta pequeña carta junto con un ramo de flores elegido para ti, esperando sacarte una sonrisa tan hermosa como tú."
   ],
 
   // Despedida y firma
-  despedida: "Con todo mi cariño,",
-  remitente: "Tu admirador",
+  despedida: "Con todo mi amor y cariño,",
+  remitente: "Siempre para ti",
 
   // Pregunta al final de la carta
   preguntaFlores: "¿Aceptas tomar estas flores?",
