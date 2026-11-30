@@ -16,13 +16,13 @@ const CARTA_CONFIG = {
   parrafos: [
     "Esta carta es para la princesa más hermosa, tan especial y bonita como una flor. Quiero darte estas palabras con mucho amor y cariño.",
     "Como me dijiste que te encantan las cartas, quise escribirte este mensaje pensado especialmente para ti, porque mereces detalles hechos con el corazón y palabras que siempre te recuerden lo valiosa que eres.",
-    "Me encanta tu forma de ser, tu sonrisa y la luz tan bonita que llevas contigo. Tienes algo mágico que hace que cualquier día se sienta más lindo solo con pensar en ti.",
+    "Eres una persona que me hace sentir emociones que nunca antes había sentido, y cada vez que hablo contigo me alegras el día. Me encanta tu forma de ser, tu sonrisa y la luz tan bonita que llevas contigo.",
     "Por eso hoy quise dejarte esta pequeña carta y hacerte una pregunta especial: quiero regalarte un ramo de flores en persona, con la ilusión de poder entregártelo yo mismo y ver esa sonrisa tan hermosa que tienes."
   ],
 
   // Despedida y firma
   despedida: "Con todo mi amor y cariño,",
-  remitente: "Siempre para ti",
+  remitente: "Tu caballero JTB",
 
   // Pregunta al final de la carta
   preguntaFlores: "¿Aceptas recibir unas flores mías en persona?",
