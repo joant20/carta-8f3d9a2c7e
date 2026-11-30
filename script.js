@@ -17,7 +17,7 @@ const CARTA_CONFIG = {
     "Esta carta es para la princesa más hermosa, tan especial y bonita como una flor. Quiero darte estas palabras con mucho amor y cariño.",
     "Como me dijiste que te encantan las cartas, quise escribirte este mensaje pensado especialmente para ti, porque mereces detalles hechos con el corazón y palabras que siempre te recuerden lo valiosa que eres.",
     "Eres una persona que me hace sentir emociones que nunca antes había sentido, y cada vez que hablo contigo me alegras el día. Me encanta tu forma de ser, tu sonrisa y la luz tan bonita que llevas contigo.",
-    "Por eso hoy quise dejarte esta pequeña carta y hacerte una pregunta especial: quiero regalarte un ramo de flores en persona, con la ilusión de poder entregártelo yo mismo y ver esa sonrisa tan hermosa que tienes."
+    "Por eso hoy quise dejarte esta pequeña carta y hacerte una pregunta especial, con la ilusión de darte un detalle bonito y sacarte esa sonrisa tan hermosa que tienes."
   ],
 
   // Despedida y firma
@@ -25,20 +25,20 @@ const CARTA_CONFIG = {
   remitente: "Tu caballero JTB",
 
   // Pregunta al final de la carta
-  preguntaFlores: "¿Aceptas recibir unas flores mías en persona?",
+  preguntaFlores: "¿Te gustaría aceptar flores de este caballero?",
 
   // Mensajes divertidos si intenta pulsar "No"
   mensajesNo: [
-    "¿Segura? Quiero llevártelas yo mismo en persona...",
+    "¿Segura? Este caballero las eligió pensando en ti...",
     "Prometo elegir el ramo más bonito para ti",
-    "¡Vamos, di que sí! Quiero ver tu sonrisa cuando te las dé",
+    "¡Vamos, di que sí! Quiero sacarte una gran sonrisa",
     "El botón de «Sí» te está esperando con mucho cariño"
   ],
 
   // Mensaje final al elegir "Sí"
   tituloCelebracion: "¡Muy pronto serán tuyas!",
   textoCelebracion:
-    "Me hiciste muy feliz. Prepárate, porque muy pronto te entregaré tus flores en persona con todo mi amor y cariño."
+    "Me hiciste muy feliz. Prepárate, porque muy pronto recibirás tus flores con todo el amor y cariño de este caballero."
 };
 
 /* ==========================================================================
