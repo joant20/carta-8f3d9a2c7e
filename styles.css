@@ -50,6 +50,95 @@ body {
   z-index: 0;
 }
 
+/* ==================== CONTROL DE MÚSICA ==================== */
+.music-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 162, 89, 0.48);
+  background: rgba(252, 248, 242, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--wine);
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.84rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(74, 34, 38, 0.1);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-toggle:hover {
+  transform: translateY(-1px);
+  background: rgba(252, 248, 242, 0.98);
+  box-shadow: 0 10px 28px rgba(74, 34, 38, 0.16);
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+  width: 13px;
+}
+
+.music-bars span {
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--wine);
+  height: 4px;
+  transition: height 0.25s ease;
+}
+
+.music-bars span:nth-child(2) {
+  height: 9px;
+}
+
+.music-bars span:nth-child(3) {
+  height: 6px;
+}
+
+.music-toggle.is-playing .music-bars span {
+  animation: musicBarPulse 0.95s ease-in-out infinite;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-toggle.is-playing .music-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.yt-audio-host {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+@keyframes musicBarPulse {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 13px;
+  }
+}
+
 .stage {
   position: relative;
   z-index: 1;
@@ -597,7 +686,14 @@ body {
 
 @media (max-width: 480px) {
   .stage {
-    padding: 1.4rem 0.95rem;
+    padding: 3.8rem 0.95rem 1.8rem;
+  }
+
+  .music-toggle {
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.8rem;
   }
 
   .letter-paper::before,

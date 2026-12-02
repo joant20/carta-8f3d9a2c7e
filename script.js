@@ -39,7 +39,14 @@ const CARTA_CONFIG = {
   // Mensaje final al elegir "Sí"
   tituloCelebracion: "¡Muy pronto serán tuyas!",
   textoCelebracion:
-    "Me hiciste muy feliz. Prepárate, porque muy pronto recibirás tus flores con todo el amor y cariño de este caballero."
+    "Me hiciste muy feliz. Prepárate, porque muy pronto recibirás tus flores con todo el amor y cariño de este caballero.",
+
+  // Música instrumental de fondo (YouTube sin voz)
+  musica: {
+    youtubeIds: ["w8bMa1FqXog", "wN7lHGp3ymU"],
+    titulo: "Coming Up Roses",
+    volumen: 65
+  }
 };
 
 /* ==========================================================================
@@ -92,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
   envelopeTrigger.addEventListener("click", () => {
     if (envelopeTrigger.classList.contains("is-opening")) return;
     envelopeTrigger.classList.add("is-opening");
+    startMusic();
 
     setTimeout(() => {
       showView(letterView);
@@ -133,6 +141,120 @@ document.addEventListener("DOMContentLoaded", () => {
     btnNo.style.opacity = "";
     showView(letterView);
   });
+
+  /* ========================================================================
+     MÚSICA INSTRUMENTAL DE FONDO (YOUTUBE IFRAME API)
+     ======================================================================== */
+  const musicToggle = document.getElementById("music-toggle");
+  const musicLabel = document.getElementById("music-label");
+  const trackIds = CARTA_CONFIG.musica.youtubeIds;
+  let trackIndex = 0;
+  let ytPlayer = null;
+  let playerReady = false;
+  let wantsMusic = false;
+  let isPlaying = false;
+
+  function updateMusicUI(playing) {
+    isPlaying = playing;
+    musicToggle.classList.toggle("is-playing", playing);
+    musicToggle.setAttribute("aria-pressed", String(playing));
+    musicLabel.textContent = playing
+      ? `Sonando: ${CARTA_CONFIG.musica.titulo}`
+      : "Escuchar música";
+  }
+
+  function startMusic() {
+    wantsMusic = true;
+    if (!playerReady || !ytPlayer) return;
+    try {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(CARTA_CONFIG.musica.volumen);
+      ytPlayer.playVideo();
+    } catch {
+      // El usuario puede pulsar el botón de música manualmente
+    }
+  }
+
+  function pauseMusic() {
+    wantsMusic = false;
+    if (!playerReady || !ytPlayer) return;
+    try {
+      ytPlayer.pauseVideo();
+    } catch {
+      // Ignorar si aún no está listo
+    }
+    updateMusicUI(false);
+  }
+
+  musicToggle.addEventListener("click", () => {
+    if (isPlaying) {
+      pauseMusic();
+    } else {
+      startMusic();
+    }
+  });
+
+  function createYouTubePlayer() {
+    const currentId = trackIds[trackIndex];
+    const playerVars = {
+      autoplay: 0,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      loop: 1,
+      modestbranding: 1,
+      playsinline: 1,
+      playlist: currentId,
+      rel: 0
+    };
+
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      playerVars.origin = window.location.origin;
+    }
+
+    ytPlayer = new window.YT.Player("yt-player", {
+      height: "113",
+      width: "200",
+      videoId: currentId,
+      playerVars,
+      events: {
+        onReady: () => {
+          playerReady = true;
+          ytPlayer.setVolume(CARTA_CONFIG.musica.volumen);
+          if (wantsMusic) {
+            startMusic();
+          }
+        },
+        onStateChange: (event) => {
+          if (event.data === window.YT.PlayerState.PLAYING) {
+            updateMusicUI(true);
+          } else if (event.data === window.YT.PlayerState.PAUSED) {
+            updateMusicUI(false);
+          } else if (event.data === window.YT.PlayerState.ENDED) {
+            ytPlayer.playVideo();
+          }
+        },
+        onError: () => {
+          if (trackIndex + 1 < trackIds.length) {
+            trackIndex += 1;
+            const nextId = trackIds[trackIndex];
+            ytPlayer.loadVideoById(nextId);
+            if (!wantsMusic) {
+              ytPlayer.pauseVideo();
+            }
+          } else {
+            updateMusicUI(false);
+          }
+        }
+      }
+    });
+  }
+
+  window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+  const ytScript = document.createElement("script");
+  ytScript.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(ytScript);
 
   /* ========================================================================
      ANIMACIÓN DE PÉTALOS EN CANVAS
