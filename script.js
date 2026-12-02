@@ -151,8 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let trackIndex = 0;
   let ytPlayer = null;
   let playerReady = false;
-  let wantsMusic = false;
+  let wantsMusic = true;
   let isPlaying = false;
+  let needsUnlock = true;
 
   function updateMusicUI(playing) {
     isPlaying = playing;
@@ -163,6 +164,29 @@ document.addEventListener("DOMContentLoaded", () => {
       : "Escuchar música";
   }
 
+  function removeUnlockListeners() {
+    document.removeEventListener("pointerdown", unlockOnFirstInteraction);
+    document.removeEventListener("touchstart", unlockOnFirstInteraction);
+    document.removeEventListener("click", unlockOnFirstInteraction);
+    document.removeEventListener("keydown", unlockOnFirstInteraction);
+  }
+
+  function unlockOnFirstInteraction(event) {
+    if (!wantsMusic || !needsUnlock) {
+      removeUnlockListeners();
+      return;
+    }
+    if (event.target && musicToggle.contains(event.target)) {
+      return;
+    }
+    startMusic();
+  }
+
+  document.addEventListener("pointerdown", unlockOnFirstInteraction, { passive: true });
+  document.addEventListener("touchstart", unlockOnFirstInteraction, { passive: true });
+  document.addEventListener("click", unlockOnFirstInteraction);
+  document.addEventListener("keydown", unlockOnFirstInteraction);
+
   function startMusic() {
     wantsMusic = true;
     if (!playerReady || !ytPlayer) return;
@@ -170,6 +194,11 @@ document.addEventListener("DOMContentLoaded", () => {
       ytPlayer.unMute();
       ytPlayer.setVolume(CARTA_CONFIG.musica.volumen);
       ytPlayer.playVideo();
+      if (ytPlayer.getPlayerState() === window.YT.PlayerState.PLAYING) {
+        needsUnlock = false;
+        removeUnlockListeners();
+        updateMusicUI(true);
+      }
     } catch {
       // El usuario puede pulsar el botón de música manualmente
     }
@@ -177,6 +206,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function pauseMusic() {
     wantsMusic = false;
+    needsUnlock = false;
+    removeUnlockListeners();
     if (!playerReady || !ytPlayer) return;
     try {
       ytPlayer.pauseVideo();
@@ -197,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function createYouTubePlayer() {
     const currentId = trackIds[trackIndex];
     const playerVars = {
-      autoplay: 0,
+      autoplay: 1,
       controls: 0,
       disablekb: 1,
       fs: 0,
@@ -220,14 +251,30 @@ document.addEventListener("DOMContentLoaded", () => {
       events: {
         onReady: () => {
           playerReady = true;
-          ytPlayer.setVolume(CARTA_CONFIG.musica.volumen);
-          if (wantsMusic) {
-            startMusic();
-          }
+          startMusic();
+
+          // Si el navegador bloquea el sonido automático antes del primer toque,
+          // precarga en silencio para que suene al instante al tocar la pantalla.
+          setTimeout(() => {
+            if (!wantsMusic || !playerReady || !ytPlayer) return;
+            const state = ytPlayer.getPlayerState();
+            if (state !== window.YT.PlayerState.PLAYING) {
+              try {
+                ytPlayer.mute();
+                ytPlayer.playVideo();
+              } catch {
+                // Esperar primer toque
+              }
+            }
+          }, 800);
         },
         onStateChange: (event) => {
           if (event.data === window.YT.PlayerState.PLAYING) {
-            updateMusicUI(true);
+            if (ytPlayer && !ytPlayer.isMuted()) {
+              needsUnlock = false;
+              removeUnlockListeners();
+              updateMusicUI(true);
+            }
           } else if (event.data === window.YT.PlayerState.PAUSED) {
             updateMusicUI(false);
           } else if (event.data === window.YT.PlayerState.ENDED) {
