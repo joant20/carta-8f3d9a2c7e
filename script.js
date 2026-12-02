@@ -16,7 +16,7 @@ const CARTA_CONFIG = {
   parrafos: [
     "Esta carta es para la princesa más hermosa, tan especial y bonita como una flor. Quiero darte estas palabras con mucho amor y cariño.",
     "Como me dijiste que te encantan las cartas, quise escribirte este mensaje pensado especialmente para ti, porque mereces detalles hechos con el corazón y palabras que siempre te recuerden lo valiosa que eres.",
-    "Eres una persona que me hace sentir emociones que nunca antes había sentido, y cada vez que hablo contigo me alegras el día. Me encanta tu forma de ser, tu sonrisa y la luz tan bonita que llevas contigo.",
+    "Eres una persona que me hace sentir emociones que nunca antes había sentido, y cada vez que hablo contigo me alegras el día. Eres como la luna de preciosa: me encanta tu forma de ser, tu sonrisa y la luz tan bonita que llevas contigo.",
     "Quisiera decirte muchas cosas más, pero la verdad es que nunca he sido una persona a la que se le haga fácil demostrar cariño y amor; sin embargo, contigo estoy aprendiendo a hacerlo, porque tú haces que todo me salga del corazón.",
     "Por eso hoy quise dejarte esta pequeña carta y hacerte una pregunta especial, con la ilusión de darte un detalle bonito y sacarte esa sonrisa tan hermosa que tienes."
   ],
